@@ -68,6 +68,8 @@ REA_TEST_OCR=1 ./tests/studio
         root="$PWD"
         . scripts/environment
         uv run --offline --no-config --no-project --python "$root/target/studio/bin/python" \
+            python -IB films/head-to-head/checks/verify_cut_test.py
+        uv run --offline --no-config --no-project --python "$root/target/studio/bin/python" \
             python -IB tests/surfaces.py "$tmp/surfaces" "$tmp/signals/layers.mkv"
     )
     ./rea decompose "$tmp/signals/ref.mkv" -o "$tmp/bars" > "$tmp/bars.json"

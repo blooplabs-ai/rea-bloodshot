@@ -1,9 +1,11 @@
 """Check the published panels and inject known faults without the original video."""
 import argparse
 import json
+from fractions import Fraction
 from functools import partial
 from pathlib import Path
 import runpy
+import subprocess
 import tempfile
 from zipfile import ZipFile
 
@@ -42,9 +44,29 @@ def challenge(label, frame_range, movie, compare, swapped, stride):
     return 6
 
 
+def read_cut(path, count, fps, **layout):
+    """Check the presentation clock before raw luma decoding discards timestamps."""
+    probe = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams", "v:0",
+        "-show_entries", "stream=time_base,duration_ts:packet=pts,duration", "-of", "json", path,
+    ]))
+    packets = probe.get("packets", [])
+    if len(packets) != count:
+        raise ValueError(f"{path.name}: expected {count} video packets, got {len(packets)}")
+    stream = probe["streams"][0]
+    step = 1 / (fps * Fraction(stream["time_base"]))
+    if stream.get("duration_ts") != count * step:
+        raise ValueError(f"{path.name}: wrong video timing for {count} frames at {fps} fps")
+    # H.264 packets can arrive in decode order. Compare in presentation order.
+    for i, packet in enumerate(sorted(packets, key=lambda p: p.get("pts", -1))):
+        if packet.get("pts") != i * step or packet.get("duration") != step:
+            raise ValueError(f"{path.name}: wrong video timing at frame {i} ({fps} fps)")
+    return A["luma"](path, count=count, **layout)
+
+
 def verify(folder):
     refs = originals(folder / "First-Renders.zip")
-    screen = A["luma"](folder / "Uncut-Comparison-4K.mp4", screen=True)
+    screen = read_cut(folder / "Uncut-Comparison-4K.mp4", A["COUNT"], 30, screen=True)
     accepted = rejected = 0
     left, right = np.split(screen, 2, axis=2)
     for tool, section, other in (("video", left, right), ("cels", right, left)):
@@ -60,7 +82,7 @@ def verify(folder):
         if not path.exists():
             continue
         phone = suffix == "Vertical"
-        movie = A["luma"](path, count=720 if phone else 1860, portrait=phone)
+        movie = read_cut(path, 720 if phone else 1860, 60, portrait=phone)
         for scene, (start, end, _, _) in A["PHONE" if phone else "SCENES"].items():
             for tool, ref in refs.items():
                 compare = partial(A["feature_panel"], ref=ref, scene=scene, tool=tool)

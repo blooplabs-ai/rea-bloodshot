@@ -157,7 +157,7 @@ uv run --no-project --no-config --python /usr/bin/python3 \
     python -IB films/head-to-head/checks/verify_cut.py "$CUTS"
 ```
 
-The [download check](checks/verify_cut.py) compares both MP4s in the ZIP with the sizes and SHA-256 digests in [the timed run](evidence/comparison.json). It decodes the drawings, reads both sides of the full comparison and checks the matching regions in any included edits. For each view with measurable motion, it injects six faults in memory. The [alignment check](checks/alignment.py) must identify shifts of one and two source frames in either direction and reject a freeze and a swapped input. Files on disk stay unchanged. Only the full production check also examines panels showing the private source.
+The [download check](checks/verify_cut.py) compares both MP4s in the ZIP with the sizes and SHA-256 digests in [the timed run](evidence/comparison.json). It uses FFprobe to check every video timestamp and duration at 30 fps for the uncut comparison and 60 fps for the edits. It decodes the drawings, reads both sides of the full comparison and checks the matching regions in any included edits. For each view with measurable motion, it injects six faults in memory. The [alignment check](checks/alignment.py) must identify shifts of one and two source frames in either direction and reject a freeze and a swapped input. Files on disk stay unchanged. Only the full production check also examines panels showing the private source.
 
 ## Rebuild without access to the reference
 
