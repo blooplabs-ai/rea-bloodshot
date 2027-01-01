@@ -355,4 +355,6 @@ Read [AGENTS.md](AGENTS.md) and the [production guide](docs/production.md). Incl
 
 ## License and assets
 
-This repository has no top-level redistribution license. The included Bloop films, recordings and artwork are separate from the tool code. The fonts carry their own notices for [Inter Tight](films/llm/source/fonts/Inter-Tight-OFL.txt) and [Nunito](films/llm/source/fonts/Nunito-OFL.txt). Check the terms for each dependency and obtain permission for any source material you plan to share.
+Rea Bloodshot’s source code and documentation are available under the [MIT License](LICENSE).
+
+The included Bloop films, recordings and artwork fall outside this license. [Inter Tight](films/llm/source/fonts/Inter-Tight-OFL.txt), [Nunito](films/llm/source/fonts/Nunito-OFL.txt) and third-party dependencies retain their own licenses. Obtain permission for any source material you plan to share.
