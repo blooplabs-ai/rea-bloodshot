@@ -32,7 +32,7 @@ Conform to the duration of a replacement input. For a longer film use equal-leng
 
 ## Reproduce or start a new run
 
-For this release, the [production branch](https://github.com/blooplabs-ai/rea-bloodshot/tree/production/two-renders) preserves the renderer used in the film. Use the recorded pair and the corresponding revision in [the results](results.md#run-conditions) for a replay. The [director’s notes](notes/README.md) are tied to the exact delivered MP4. Prepare another comparison from a fresh checkout of `main`. New runs get new receipts, frame scores and an independent approval.
+For this release, the [production snapshot](https://github.com/blooplabs-ai/rea-bloodshot/tree/543ea5242dffb3199ea2486a68eca87fed5fcc77) preserves the renderer used in the film. Use the recorded pair and the corresponding revision in [the results](results.md#run-conditions) for a replay. The [director’s notes](notes/README.md) are tied to the exact delivered MP4. Prepare another comparison from a fresh checkout of `main`. New runs get new receipts, frame scores and an independent approval.
 
 [Rehearse with the built-in sample](README.md#try-the-whole-workflow-without-private-artwork) before committing to the full render. Use the [two-session run order](checks/README.md#run-in-two-rex-sessions) for a live demonstration.
 

@@ -4,7 +4,7 @@
 
 [Render the opening](#render-the-opening) · [Screen your own clip](#screen-your-own-clip) · [Measured results](results.md) · [Director’s copy](notes/README.md) · [Production plan](production.md) · [Frame viewer](#compare-every-frame) · [Set up both tools](checks/README.md) · [3D source](seed/main.blood) · [Edit](source/edit.blood) · [Stereo effects](source/sound.blood) · [How recovery differs](../../README.md#what-exact-means)
 
-Use the default branch to run a new comparison. The [production branch](https://github.com/blooplabs-ai/rea-bloodshot/tree/production/two-renders) preserves the code and renderer used for the timed runs. The [results](results.md#run-conditions) identify the exact commit for each input. Run times depend on the host.
+Use the default branch to run a new comparison. The [production snapshot](https://github.com/blooplabs-ai/rea-bloodshot/tree/543ea5242dffb3199ea2486a68eca87fed5fcc77) preserves the code and renderer used for the timed runs. The [results](results.md#run-conditions) identify the exact commit for each input. Run times depend on the host.
 
 ## Render the opening
 
